@@ -195,9 +195,56 @@ h1{color:#f4e7d5;font-size:clamp(28px,4vw,43px);text-shadow:0 3px 22px #0008;let
 @media(orientation:landscape){body{min-height:100svh;display:flex;align-items:center}.wrap{width:min(100%,1180px)}.book{width:min(91vw,1050px);height:min(60vh,570px);min-height:300px}.gift-area{min-height:60vh}.subtitle{margin-bottom:8px}.book-area{padding:4px 0 8px}}
 @media(max-height:520px) and (orientation:landscape){body{padding:7px 18px}.eyebrow{font-size:8px}h1{font-size:25px}.subtitle{font-size:16px;margin-bottom:4px}.book{height:67vh;min-height:255px}.page{padding:13px 20px 18px}.inner{gap:5px}.popscene{height:85px}.copy h2{font-size:23px}.copy p{font-size:11px;line-height:1.3}.script{font-size:19px}.cat-runner{width:110px;height:95px}}
 
+
+/* AJUSTE FINAL: libro compacto y detalles nocturnos adicionales */
+body{isolation:isolate}
+.wrap{position:relative}
+.night-ornaments{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.night-ornaments .spark{position:absolute;color:#f4d9a8;text-shadow:0 0 9px #f7dca8aa,0 0 20px #d9b77c77;animation:twinkle 3.8s ease-in-out infinite}
+.night-ornaments .spark:nth-child(1){left:9%;top:18%;font-size:17px;animation-delay:-.6s}
+.night-ornaments .spark:nth-child(2){left:22%;top:76%;font-size:11px;animation-delay:-2s}
+.night-ornaments .spark:nth-child(3){right:17%;top:25%;font-size:20px;animation-delay:-1.3s}
+.night-ornaments .spark:nth-child(4){right:8%;bottom:17%;font-size:13px;animation-delay:-2.7s}
+.night-ornaments .spark:nth-child(5){left:48%;top:9%;font-size:10px;animation-delay:-.9s}
+.night-ornaments .glow{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe7b5;box-shadow:0 0 8px 3px #f5d9a477,0 0 25px 8px #e7c38c33;animation:firefly 8s ease-in-out infinite}
+.night-ornaments .g1{left:12%;top:52%}.night-ornaments .g2{right:13%;top:63%;animation-delay:-3s}.night-ornaments .g3{left:78%;top:13%;animation-delay:-5s}
+@keyframes twinkle{0%,100%{opacity:.38;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(24deg)}}
+@keyframes firefly{0%,100%{transform:translate(0,0);opacity:.25}30%{transform:translate(16px,-20px);opacity:.9}70%{transform:translate(-12px,15px);opacity:.55}}
+.book-area{width:100%;padding:10px 0 16px;perspective:2400px;display:flex;justify-content:center}
+.book{width:min(55vw,630px);height:min(36vh,342px);min-height:190px;filter:drop-shadow(0 28px 28px #000c);transform-style:preserve-3d}
+.book:before{inset:7px 2px 0 7px;box-shadow:6px 7px 0 #b9a995,11px 12px 0 #786b60,15px 17px 0 #453d3a}
+.book:after{width:16px}
+.book-cover{inset:-4px -3px -4px -4px;transform-origin:left center;transform-style:preserve-3d;backface-visibility:visible;box-shadow:inset 0 0 0 2px #d8bd8d,inset 0 0 0 7px #ffffff0c,7px 8px 0 #101d2a,11px 13px 0 #050b12,0 0 22px #d5b77c18}
+.book-cover:before{inset:11px}
+.book-cover:after{width:17px}
+.cover-art{inset:20px 18px 20px 31px}
+.cover-title{font-size:clamp(30px,4.2vw,52px);margin-top:9px}
+.cover-sub{font-size:clamp(13px,1.55vw,18px);margin-top:7px}
+.cover-heart{font-size:clamp(39px,5vw,58px);margin-top:10px}
+.cover-flower{font-size:28px}
+.cover-ribbon{font-size:12px;bottom:10px;right:12px}
+.page{padding:14px 17px 19px}
+.page .inner{gap:7px}
+.copy h2{font-size:clamp(20px,3.1vw,28px)}
+.copy p{font-size:clamp(10px,1.35vw,12px);line-height:1.38;max-width:36ch}
+.script{font-size:clamp(17px,2.5vw,23px);margin-top:5px}
+.popscene{height:clamp(66px,15vh,95px);width:min(70%,220px)}
+.popheart{font-size:clamp(55px,9vw,82px)}
+.popflower{font-size:30px}
+.polaroid{width:min(42%,150px);padding:5px 5px 21px}
+.duo .polaroid{width:35%;padding:4px 4px 19px}
+.photo-caption{font-size:13px}
+.cat-stage{z-index:120}
+.cat-runner{width:clamp(100px,13vw,125px);height:100px}
+@media(orientation:landscape){.wrap{width:min(100%,1180px)}.book{width:min(55vw,630px);height:min(36vh,342px);min-height:190px}}
+@media(max-height:520px) and (orientation:landscape){body{padding:5px 12px}.eyebrow{font-size:8px}h1{font-size:22px;margin:2px 0}.subtitle{font-size:14px;margin-bottom:2px}.book{width:min(55vw,560px);height:min(36vh,295px);min-height:175px}.book-area{padding:3px 0 5px}.page{padding:10px 13px 15px}.inner{gap:4px}.popscene{height:58px}.copy h2{font-size:19px}.copy p{font-size:9.5px;line-height:1.25}.script{font-size:16px}.cat-runner{width:95px;height:86px}}
+@media(orientation:portrait){.night-ornaments{display:none}}
+@media(prefers-reduced-motion:reduce){.night-ornaments .spark,.night-ornaments .glow{animation:none}}
+
 </style>
 </head>
 <body>
+<div class="night-ornaments" aria-hidden="true"><span class="spark">✧</span><span class="spark">✦</span><span class="spark">✧</span><span class="spark">✦</span><span class="spark">·</span><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i></div>
 <div id="rotateGate" class="rotate-gate"><div class="rotate-card"><div class="rotate-icon">↻</div><div class="rotate-title">Un momento para ti</div><p>Voltea tu teléfono en horizontal para abrir este pequeño libro como se merece.</p><div class="rotate-hint">Gira tu teléfono para continuar</div></div></div>
 <div class="cloud c1">☁</div><div class="cloud c2">☁</div><div class="cloud c3">☁</div>
 <div class="birds"><svg viewBox="0 0 170 60"><path d="M4 34 Q24 4 45 31 Q63 5 82 29 Q104 2 124 28 Q145 9 166 25"/></svg></div><div class="birds b2"><svg viewBox="0 0 170 60"><path d="M4 34 Q24 4 45 31 Q63 5 82 29 Q104 2 124 28 Q145 9 166 25"/></svg></div>
