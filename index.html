@@ -96,6 +96,53 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
 
 /* El texto pertenece a la cara frontal de cada hoja: nunca se espejea durante el giro. */
 .page .inner,.page .page-no,.page .sticker{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+
+/* NUEVO LIBRO: álbum artesanal de tapa dura y apertura real */
+.wrap{width:min(100%,560px)}
+.eyebrow{letter-spacing:4px;font-size:10px;color:#47758a}
+h1{font-size:clamp(30px,8vw,43px);letter-spacing:-.7px}
+.subtitle{font-size:21px;margin-bottom:17px}
+.book-area{width:100%;padding:8px 0 18px;perspective:2200px}
+.book{width:min(96vw,700px);height:clamp(330px,82vw,470px);border-radius:16px;filter:drop-shadow(0 28px 24px #284d6655);transform-style:preserve-3d}
+.book:before{content:"";position:absolute;inset:8px 3px 1px 8px;border-radius:13px 18px 18px 13px;background:repeating-linear-gradient(180deg,#fff8e9 0 2px,#e7d9c6 2px 3px);box-shadow:7px 8px 0 #d4c2ae,12px 13px 0 #b69d8b;transform:translateZ(-13px)}
+.book:after{content:"";position:absolute;z-index:0;left:50%;top:7px;bottom:7px;width:20px;transform:translateX(-50%);background:linear-gradient(90deg,#6f51402b,#fff8,#6f51402b);pointer-events:none;border-radius:50%;filter:blur(5px)}
+.book-cover{position:absolute;inset:-5px -4px -5px -5px;z-index:60;border-radius:15px 22px 22px 15px;background:linear-gradient(115deg,#365b70,#638da0 38%,#35566d 100%);box-shadow:inset 0 0 0 2px #f5e6c9, inset 0 0 0 8px #ffffff14,8px 10px 0 #29475b,13px 16px 0 #203c50;transform-origin:left center;transform:rotateY(0deg);transition:transform 1.45s cubic-bezier(.2,.75,.18,1),visibility 1.45s;backface-visibility:visible}
+.book-cover:before{content:"";position:absolute;inset:13px;border:1px solid #e8d7b2;border-radius:9px;box-shadow:inset 0 0 0 4px #ffffff0b}
+.book-cover:after{content:"";position:absolute;left:15px;top:0;bottom:0;width:20px;background:linear-gradient(90deg,#142e3d88,#ffffff24,#142e3d22);border-radius:12px 0 0 12px}
+.cover-art{position:absolute;inset:28px 24px 24px 40px;border:1px solid #e8d7b2a8;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f8edda;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#a5c1c2 0,#587f8f 44%,#3d6277 100%)}
+.cover-art:before,.cover-art:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ead9b5a0;border-radius:50%;transform:scaleX(1.35)}
+.cover-art:before{top:-135px}.cover-art:after{bottom:-145px}
+.cover-kicker{font:700 9px 'DM Sans';letter-spacing:3px;z-index:1}
+.cover-title{font:600 clamp(35px,9vw,55px)/.95 'Playfair Display',serif;margin-top:20px;z-index:1;text-shadow:0 3px 10px #203c5066}
+.cover-title em{font-style:italic;color:#f3d6b4}
+.cover-sub{font:18px 'Caveat';margin-top:12px;z-index:1;color:#f4e5d0}
+.cover-heart{font:65px Georgia;color:#f0c9c7;line-height:.8;margin-top:16px;z-index:1;text-shadow:0 5px 0 #8d6673}
+.cover-flower{position:absolute;color:#f3d8a9;font-size:38px}.flower-one{left:9%;top:16%;transform:rotate(-18deg)}.flower-two{right:10%;bottom:15%;font-size:34px}
+.cover-ribbon{position:absolute;bottom:15px;right:17px;font:15px 'Caveat';color:#f2d7b7;transform:rotate(-8deg)}
+.scene.opened .book-cover{transform:rotateY(-165deg);visibility:hidden;transition:transform 1.45s cubic-bezier(.2,.75,.18,1),visibility 0s 1.45s}
+.page{z-index:calc(20 - var(--n,0));border-radius:10px 15px 15px 10px;padding:22px 23px 28px;overflow:hidden;transform-origin:left center;background-image:radial-gradient(#8c78601a .7px,transparent .8px);background-size:7px 7px;box-shadow:inset 0 0 0 1px #fff,inset 9px 0 16px #6a4e3210,2px 3px 6px #5e4b3220;transition:transform 1.18s cubic-bezier(.22,.72,.12,1),box-shadow 1s}
+.page:before{inset:13px;border:1px solid #fff9;border-radius:7px;box-shadow:inset 0 0 0 1px #7c66500b}
+.page:after{width:23px;background:linear-gradient(90deg,#795b3b24,transparent)}
+.page[data-color="pink"]{background-color:#f7dce6;background-image:radial-gradient(#bd77901a .7px,transparent .8px),linear-gradient(135deg,#fff1f3,#f3c9d8)}
+.page[data-color="lavender"]{background-color:#e8ddf7;background-image:radial-gradient(#8c70a51a .7px,transparent .8px),linear-gradient(135deg,#f7f0ff,#d8c9ec)}
+.page[data-color="mint"]{background-color:#dceee1;background-image:radial-gradient(#638d701a .7px,transparent .8px),linear-gradient(135deg,#f0f8ed,#c5e1cc)}
+.page[data-color="peach"]{background-color:#f7dfd0;background-image:radial-gradient(#a8795f1a .7px,transparent .8px),linear-gradient(135deg,#fff2e5,#f1c5aa)}
+.page[data-color="butter"]{background-color:#f6edc9;background-image:radial-gradient(#a18a4b1a .7px,transparent .8px),linear-gradient(135deg,#fff9e3,#f0e0a8)}
+.page[data-color="blue"]{background-color:#d9edf4;background-image:radial-gradient(#5f82901a .7px,transparent .8px),linear-gradient(135deg,#f0faff,#c2e0eb)}
+.page.flipped{transform:rotateY(-180deg);box-shadow:inset -8px 0 14px #49364b22,-8px 5px 12px #49364b20}
+.page .inner{gap:11px}.copy{max-width:460px}.tag{font-size:9px;letter-spacing:2.4px;color:#9a6b7f}.copy h2{font-size:clamp(24px,6vw,35px);line-height:1.05;color:#344b5a}.copy p{font-size:clamp(12px,3vw,15px);line-height:1.55;color:#5c5550;max-width:36ch}.script{font-size:clamp(22px,5.5vw,29px);color:#a6537b}
+.popscene{height:clamp(105px,29vw,145px);width:min(78%,280px)}.popheart{font-size:clamp(76px,20vw,112px)}
+.polaroid{width:min(48%,190px);padding:8px 8px 29px;box-shadow:0 11px 22px #51463f2c;transform:rotate(-4deg)}
+.duo .polaroid:nth-child(2){transform:rotate(4deg)}
+.cat-stage{z-index:120;inset:0;height:100%;overflow:visible;pointer-events:none}
+.cat-runner{z-index:121;filter:drop-shadow(0 8px 5px #523a3a44)}
+/* Wafle conserva su animación y pasa por encima del contenido; solo se eliminan sus globos de diálogo. */
+.cat-runner .speech{display:none!important}
+.navrow,.navhint{display:none!important}
+.book{touch-action:pan-y}
+@media(max-width:430px){.book{height:clamp(320px,91vw,405px);width:95vw}.page{padding:17px 15px 23px}.copy h2{font-size:clamp(22px,6vw,29px)}.copy p{font-size:12px;line-height:1.43}.inner{gap:8px}.popscene{height:100px}.cat-runner{width:clamp(112px,30vw,135px);height:108px}}
+@media(max-height:720px){.book{height:clamp(300px,74vw,390px)}.subtitle{margin-bottom:9px}}
+
 </style>
 </head>
 <body>
@@ -104,7 +151,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
 <main class="wrap"><div class="eyebrow">un detalle hecho con amor</div><h1>Un regalo para ti ♡</h1><p class="subtitle" id="subtitle">Hay algo especial esperándote...</p>
 <section class="scene" id="scene">
  <div class="gift-area"><div class="gift" id="gift" role="button" tabindex="0" aria-label="Abrir regalo"><div class="gift-base"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="gift-lid"></div><div class="bow"><i></i></div><div class="gift-label">para ti, con cariño ♡</div></div><div class="gift-hint">✧ TOCA EL REGALO PARA ABRIRLO ✧</div></div>
- <div class="book-area"><div class="book" id="book"><div class="book-cover"></div>
+ <div class="book-area"><div class="book" id="book"><div class="book-cover" id="bookCover"><div class="cover-art"><span class="cover-kicker">UN PEQUEÑO UNIVERSO</span><span class="cover-flower flower-one">✿</span><span class="cover-flower flower-two">✧</span><span class="cover-heart">♡</span><div class="cover-title">Para ti,<br><em>siempre</em></div><span class="cover-sub">un libro de momentos bonitos</span><span class="cover-ribbon">hecho con amor</span></div></div>
   <article class="page" data-n="0" data-color="pink"><div class="inner"><div class="popscene"><div class="popground"></div><span class="popflower left">✿</span><span class="popflower right">✿</span><span class="popheart">♡</span></div><div class="copy"><div class="tag">para mi persona favorita</div><h2>Un poquito de nosotros</h2><p>Guardé aquí un poquito de lo que siento: recuerdos, sonrisas y todo eso bonito que aparece cuando pienso en ti.</p><div class="script">hecho con amor ♡</div></div></div><span class="page-no">01 · PORTADA</span></article>
   <article class="page" data-n="1" data-color="lavender"><div class="inner"><div class="popscene"><div class="popground"></div><div class="popbook"><div class="popbase"></div><div class="popleaf l"></div><div class="popleaf r"></div><div class="popheart2">♡</div></div></div><div class="copy"><div class="tag">una nota para ti</div><h2>Lo que significas</h2><p>Hay personas que llegan despacito y convierten lo cotidiano en algo extraordinario. Tú haces que una charla cualquiera, una risa inesperada o simplemente estar cerca se vuelvan mis momentos favoritos.</p><div class="script">qué bonito coincidir contigo.</div></div></div><span class="sticker">te quiero</span><span class="page-no">02 · CON CARIÑO</span></article>
   <article class="page" data-n="2" data-color="mint"><div class="inner"><div class="polaroid"><img src="assets/foto1.jpg" alt="Nuestro recuerdo"><div class="photo-caption">nuestro recuerdo</div></div><div class="copy"><div class="tag">nuestros momentos</div><h2>Instantes felices</h2><p>Cada fotografía guarda un instante; juntas cuentan una historia que me encanta seguir escribiendo a tu lado.</p><div class="script">sonrisas para guardar ✧</div></div></div><span class="page-no">03 · RECUERDOS</span></article>
@@ -118,7 +165,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
  <g class="leg back"><path d="M36 78 L35 96 Q36 101 44 100 L48 96 L47 79Z" fill="#e87929" stroke="#bd5b20" stroke-width="1.5"/></g><g class="leg"><path d="M82 81 L81 98 Q83 103 91 100 L94 96 L93 82Z" fill="#ed8a35" stroke="#bd5b20" stroke-width="1.5"/></g><path d="M88 56 Q96 68 107 68 L111 76 Q98 78 86 67Z" fill="#78a9c8" stroke="#fff0d5" stroke-width="2"/><path d="M101 71 Q107 68 111 75 Q109 83 103 81 Q98 78 101 71Z" fill="#f8df91" stroke="#a96d45" stroke-width="1.4"/><path d="M104 74 l2 2 -2 2 -2 -2Z" fill="#c96d8e"/></g>
  <g class="cat-head"><path d="M87 48 L89 19 Q91 10 100 20 L111 39Z M116 40 L132 18 Q140 14 140 25 L137 51Z" fill="url(#fur)" stroke="#bd5b20" stroke-width="2"/><path d="M95 32 L96 23 L103 37Z M124 35 L135 22 L132 43Z" fill="#e98d86"/><path d="M88 48 Q94 29 116 30 Q140 32 143 54 Q146 78 126 84 Q101 88 89 69 Q82 58 88 48Z" fill="url(#fur)" stroke="#bd5b20" stroke-width="2"/><path d="M101 65 Q113 59 122 65 Q133 60 139 67 Q134 82 120 82 Q105 80 101 65Z" fill="url(#cream)"/><g class="cat-eyes-open"><ellipse cx="105" cy="53" rx="4.5" ry="6" fill="#fff4d7"/><ellipse cx="129" cy="53" rx="4.5" ry="6" fill="#fff4d7"/><ellipse cx="106" cy="54" rx="2.3" ry="4" fill="#493126"/><ellipse cx="130" cy="54" rx="2.3" ry="4" fill="#493126"/></g><g class="cat-eyes-closed"><path d="M100 54 Q105 59 110 54 M124 54 Q129 59 134 54" fill="none" stroke="#54362a" stroke-width="2.5" stroke-linecap="round"/></g><ellipse cx="118" cy="66" rx="3.5" ry="2.8" fill="#a64f4c"/><path d="M118 69 Q113 74 108 70 M118 69 Q123 74 128 70" fill="none" stroke="#784739" stroke-width="1.5" stroke-linecap="round"/><path d="M104 36 Q110 44 114 36 M120 35 Q126 43 130 35" fill="none" stroke="#bd5b20" stroke-width="3.5" stroke-linecap="round"/><path d="M104 69 L88 66 M104 73 L88 76 M132 69 L146 65 M132 73 L147 77" stroke="#fff0d5" stroke-width="1.6" stroke-linecap="round"/><circle cx="100" cy="65" r="3" fill="#f7b0a0" opacity=".65"/><circle cx="137" cy="65" r="3" fill="#f7b0a0" opacity=".65"/></g></svg></div></div>
  </div>
- <div class="navrow"><button class="navbtn" id="prev" disabled>‹ Anterior</button><span class="dots" id="dots">● ○ ○ ○ ○ ○</span><button class="navbtn" id="next">Siguiente ›</button></div><div class="navhint" id="navhint">Toca «Siguiente» o desliza la hoja ♡</div>
+
 
 </section><audio id="music" src="assets/musica.mp3" preload="auto" loop></audio></main>
 <script>
@@ -127,9 +174,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
  let index=0,opened=false,lock=false,startX=0,startY=0,cycle=null,petTimer=null,raf=0,catX=10,catY=0,catDir=1,catMode='idle',last=0,modeUntil=0;
  const butterfly=document.getElementById('butterfly'),stage=document.getElementById('catStage');
  pages.forEach((p,i)=>{p.style.setProperty('--n',i);p.style.zIndex=pages.length-i});
- function updateUI(){prev.disabled=index===0;next.disabled=index===pages.length-1;dots.textContent=pages.map((_,i)=>i===index?'●':'○').join(' ');hint.textContent=index===pages.length-1?'Última página. Puedes volver a leerla ♡':'Toca «Siguiente» o desliza la hoja ♡'}
+ function updateUI(){book.dataset.page=String(index+1)}
  function turn(dir){if(!opened||lock)return;const target=index+dir;if(target<0||target>=pages.length)return;lock=true;const outgoing=pages[index],incoming=pages[target];if(dir>0){outgoing.classList.add('flipping');outgoing.style.zIndex=40;requestAnimationFrame(()=>outgoing.classList.add('flipped'));setTimeout(()=>{outgoing.classList.remove('flipping');outgoing.style.zIndex=1;index=target;updateUI();lock=false},1080)}else{incoming.classList.add('flipping');incoming.style.zIndex=40;incoming.classList.remove('flipped');setTimeout(()=>{incoming.classList.remove('flipping');incoming.style.zIndex=pages.length-target;index=target;updateUI();lock=false},1080)}}
- function say(t){speech.textContent=t;wafle.classList.add('talk');clearTimeout(say.timer);say.timer=setTimeout(()=>wafle.classList.remove('talk'),2100)}
+ function say(t){/* Wafle expresa sus acciones con movimiento, sin globos de diálogo. */}
  function setMode(mode,duration=0){catMode=mode;wafle.classList.remove('sleeping','looking','walking','running','pounce');if(mode==='sleep'){wafle.classList.add('sleeping');say('Zzz… qué cómodo ♡')}else if(mode==='look'){wafle.classList.add('looking');say('¿Dónde se fue?')}else if(mode==='run'){wafle.classList.add('running');say('¡Mariposaaaa!')}else if(mode==='walk'){wafle.classList.add('walking')}if(duration)modeUntil=performance.now()+duration;}
  function placeButterfly(x,y){butterfly.style.transform=`translate3d(${x}px,${y}px,0)`}
  function animateCat(now){if(!opened)return;const rect=stage.getBoundingClientRect(),bw=butterfly.getBoundingClientRect(),br=stage.getBoundingClientRect();const bx=bw.left-br.left+8,by=bw.top-br.top+8;const t=now/1000;
@@ -145,9 +192,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
  }
  function butterflyLife(){const w=stage.clientWidth,h=stage.clientHeight;let x=w*.62,y=h*.18,phase=0;function tick(){if(!opened)return;phase+=.035;x=w*(.5+.38*Math.sin(phase));y=h*(.12+.26*(.5+.5*Math.sin(phase*1.7)));placeButterfly(x,y);requestAnimationFrame(tick)}tick()}
  function startCatLife(){catX=12;catY=stage.clientHeight*.55;setMode('run');say('¡Mariposita! ¡Voy por ti!');butterflyLife();raf=requestAnimationFrame(animateCat);setTimeout(()=>{if(catMode==='run')setMode('look',2300)},7000);setTimeout(()=>{if(catMode==='look')setMode('sleep',4500)},9500);setInterval(()=>{if(!opened)return;if(catMode==='sleep'){setMode('run');say('¡Otra vez a jugar!')}else{setMode('run');say('¡A perseguirla!')}setTimeout(()=>{if(catMode==='run')setMode('look',1600)},6500);setTimeout(()=>{if(catMode==='look')setMode('sleep',4000)},8500)},17000)}
- async function openGift(){if(opened)return;opened=true;scene.classList.add('opened');subtitle.textContent='Un pequeño mundo hecho para ti ♡';updateUI();try{await music.play()}catch(e){}setTimeout(startCatLife,900)}
- gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});prev.addEventListener('click',()=>turn(-1));next.addEventListener('click',()=>turn(1));
- book.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});book.addEventListener('touchend',e=>{if(!opened)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)turn(dx<0?1:-1)},{passive:true});
+ async function openGift(){if(opened)return;opened=true;scene.classList.add('opened');subtitle.textContent='Un pequeño mundo hecho para ti ♡';updateUI();try{await music.play()}catch(e){}setTimeout(startCatLife,1550)}
+ gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+ book.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});book.addEventListener('touchend',e=>{if(!opened)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.15)turn(dx<0?1:-1)},{passive:true});book.addEventListener('click',e=>{if(!opened||e.target.closest('#wafle'))return;const r=book.getBoundingClientRect(),x=e.clientX-r.left;turn(x>r.width*.52?1:-1)});
  function pet(){if(!opened)return;clearTimeout(petTimer);setMode('look',3800);wafle.classList.add('talk');say('¡Ronroneo para ti! ♡');petTimer=setTimeout(()=>setMode('run'),3900)}wafle.addEventListener('click',pet);wafle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pet()}});document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
 })();
 </script></body></html>
