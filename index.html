@@ -241,11 +241,64 @@ body{isolation:isolate}
 @media(orientation:portrait){.night-ornaments{display:none}}
 @media(prefers-reduced-motion:reduce){.night-ornaments .spark,.night-ornaments .glow{animation:none}}
 
+
+
+/* AJUSTE IPHONE: libro cuadrado, apertura de tapa y páginas con bisagra central */
+html{min-height:100%;min-height:100svh}
+body{min-height:100svh;min-height:100dvh;padding: max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow-x:hidden;overflow-y:auto;}
+.wrap{width:100%;max-width:560px;margin:auto;}
+.eyebrow{font-size:9px;letter-spacing:2.5px;}
+h1{font-size:clamp(26px,7vw,36px);margin:5px 0 2px;}
+.subtitle{font-size:clamp(16px,4.7vw,20px);margin:0 0 12px;}
+.scene{width:100%;min-height:0;}
+.gift-area{min-height:min(62svh,540px);inset:0;}
+.book-area{width:100%;padding:8px 0 12px;perspective:1800px;}
+.book{width:min(88vw,420px,56svh);height:auto;aspect-ratio:1/1;min-height:0;margin:0 auto;position:relative;transform-style:preserve-3d;filter:drop-shadow(0 22px 24px #000b);}
+.book:before{inset:7px 3px 1px 7px;border-radius:12px 17px 17px 12px;background:repeating-linear-gradient(180deg,#f5eddf 0 2px,#c8bba9 2px 3px);box-shadow:6px 7px 0 #b9a995,11px 12px 0 #786b60,15px 17px 0 #453d3a;}
+.book:after{z-index:58;left:50%;top:8px;bottom:8px;width:12px;transform:translateX(-50%);background:linear-gradient(90deg,#0005,#fff8 48%,#0005);filter:blur(2px);border-radius:50%;}
+.book-cover{inset:-4px -3px -4px -4px;z-index:60;transform-origin:left center;transform:rotateY(0deg) translateZ(2px);backface-visibility:visible;transition:transform 1.65s cubic-bezier(.2,.75,.18,1);border-radius:13px 18px 18px 13px;}
+.scene.opened .book-cover{transform:rotateY(-168deg) translateZ(2px);visibility:visible;transition:transform 1.65s cubic-bezier(.2,.75,.18,1);}
+.cover-art{inset:18px 17px 18px 29px;}
+.cover-title{font-size:clamp(32px,9vw,49px);margin-top:8px;}
+.cover-sub{font-size:clamp(13px,3.8vw,18px);}
+.cover-heart{font-size:clamp(42px,12vw,60px);margin-top:9px;}
+.cover-kicker{font-size:8px;letter-spacing:2px;}
+.cover-ribbon{font-size:12px;bottom:8px;right:9px;}
+/* Las hojas son pliegos de papel, no paneles que se desplazan. */
+.page{inset:0;width:100%;height:100%;border-radius:9px 13px 13px 9px;padding:clamp(13px,4vw,20px);transform-origin:50% 50%;transform:rotateY(0deg) translateZ(0);transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform 1.12s cubic-bezier(.22,.72,.12,1),box-shadow 1s;}
+.page.flipped{transform:rotateY(-180deg) translateZ(0);}
+.page .inner{gap:clamp(5px,1.8vh,10px);}
+.copy{max-width:100%;padding:0 2px;}
+.copy h2{font-size:clamp(19px,5.6vw,27px);line-height:1.05;margin-bottom:6px;}
+.copy p{font-size:clamp(10px,3.15vw,12.5px);line-height:1.38;max-width:34ch;}
+.tag{font-size:8px;letter-spacing:1.5px;margin-bottom:5px;}
+.script{font-size:clamp(17px,5vw,23px);margin-top:5px;}
+.popscene{height:clamp(65px,20vw,100px);width:min(72%,220px);}
+.popheart{font-size:clamp(52px,16vw,78px);}
+.popflower{font-size:clamp(24px,8vw,31px);}
+.popbook{transform:scale(.78);transform-origin:center;}
+.polaroid{width:min(43%,145px);padding:5px 5px 19px;}
+.duo{gap:6px;}
+.duo .polaroid{width:39%;padding:4px 4px 17px;}
+.photo-caption{font-size:12px;}
+.page-no{font-size:8px;bottom:10px;right:12px;}
+.sticker{font-size:14px;right:11px;top:9px;}
+.cat-stage{inset:0;height:100%;overflow:visible;z-index:120;}
+.cat-runner{width:clamp(92px,25vw,118px);height:96px;}
+.night-ornaments{display:block;}
+/* No se exige girar el iPhone: la composición se adapta en vertical y horizontal. */
+.rotate-gate{display:none!important;}
+@media(orientation:portrait){body>main{visibility:visible!important}.night-ornaments{display:block!important}.book{width:min(88vw,420px,56svh)}.gift-area{min-height:min(62svh,540px)} }
+@media(orientation:landscape){.wrap{max-width:760px}.book{width:min(66vw,420px,64svh)}.gift-area{min-height:55svh}}
+@media(max-height:700px){.eyebrow{font-size:8px}h1{font-size:clamp(23px,6vw,31px)}.subtitle{margin-bottom:7px}.book{width:min(86vw,390px,53svh)}.book-area{padding:4px 0 8px}.gift-area{min-height:55svh}}
+@media(max-width:360px){.book{width:min(90vw,53svh)}.copy h2{font-size:18px}.copy p{font-size:9.5px}.popscene{height:60px}.page{padding:11px}.script{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.book-cover,.page{transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
 <div class="night-ornaments" aria-hidden="true"><span class="spark">✧</span><span class="spark">✦</span><span class="spark">✧</span><span class="spark">✦</span><span class="spark">·</span><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i></div>
-<div id="rotateGate" class="rotate-gate"><div class="rotate-card"><div class="rotate-icon">↻</div><div class="rotate-title">Un momento para ti</div><p>Voltea tu teléfono en horizontal para abrir este pequeño libro como se merece.</p><div class="rotate-hint">Gira tu teléfono para continuar</div></div></div>
+
 <div class="cloud c1">☁</div><div class="cloud c2">☁</div><div class="cloud c3">☁</div>
 <div class="birds"><svg viewBox="0 0 170 60"><path d="M4 34 Q24 4 45 31 Q63 5 82 29 Q104 2 124 28 Q145 9 166 25"/></svg></div><div class="birds b2"><svg viewBox="0 0 170 60"><path d="M4 34 Q24 4 45 31 Q63 5 82 29 Q104 2 124 28 Q145 9 166 25"/></svg></div>
 <main class="wrap"><div class="eyebrow">un detalle nuestra pequeña eternidad</div><h1>Un regalo para ti ♡</h1><p class="subtitle" id="subtitle">Hay algo especial esperándote...</p>
