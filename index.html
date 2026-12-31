@@ -1,210 +1,73 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#9edcf4">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#9edcf4">
 <title>Un regalo para ti ♡</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600;700&display=swap');
-:root{--ink:#51463f;--sky:#9edcf4}
-*{box-sizing:border-box}
-body{margin:0;min-height:100svh;padding:14px 10px 22px;display:flex;justify-content:center;align-items:center;overflow-x:hidden;background:linear-gradient(180deg,#8bcff0 0%,#bce8f6 52%,#e6f5f5 100%);font-family:'DM Sans',sans-serif;color:#34536a}
+:root{--ink:#51463f;--blue:#315a72;--pink:#d9789c}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;padding:15px 12px 20px;display:flex;justify-content:center;align-items:center;overflow-x:hidden;background:linear-gradient(180deg,#87cbed 0%,#bce8f6 52%,#eff8f4 100%);font-family:'DM Sans',sans-serif;color:var(--blue)}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:19px 19px}
-.cloud{position:fixed;z-index:0;color:#fff;font-size:clamp(42px,10vw,78px);opacity:.8;filter:drop-shadow(0 7px 7px #508ca044);animation:cloud 42s linear infinite;pointer-events:none}
-.c1{top:8%;left:-15%}.c2{top:28%;left:-22%;font-size:48px;animation-duration:57s;animation-delay:-23s}.c3{bottom:8%;left:-30%;animation-duration:64s;animation-delay:-38s}
-@keyframes cloud{to{transform:translateX(150vw)}}
-.birds{position:fixed;z-index:1;top:17%;left:-40vw;width:170px;height:58px;opacity:0;pointer-events:none;color:#345e77;filter:drop-shadow(0 2px 2px #fff9);animation:fly 17s linear 2s infinite}
-.birds.b2{top:30%;width:130px;animation-duration:21s;animation-delay:9s}.birds svg{width:100%;height:100%;overflow:visible}.birds path{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
-@keyframes fly{0%{opacity:0;transform:translateX(-10vw) translateY(15px)}8%,90%{opacity:.9}50%{transform:translateX(65vw) translateY(-22px)}100%{opacity:0;transform:translateX(145vw) translateY(8px)}}
-.wrap{width:min(100%,520px);position:relative;z-index:2;text-align:center}
-.eyebrow{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#47758a;font-weight:700}
-h1{font:600 clamp(27px,7vw,38px)/1.1 'Playfair Display',serif;margin:7px 0 3px;color:#315a72}
-.subtitle{font:19px 'Caveat',cursive;color:#527b8d;margin:0 0 6px}
-.scene{position:relative;min-height:min(690px,calc(100svh - 125px));display:flex;align-items:center;justify-content:center;isolation:isolate;padding:0 0 105px}
-.gift-area{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:20;transition:opacity .65s,transform .8s;cursor:pointer}
-.gift{position:relative;width:min(66vw,270px);height:210px;filter:drop-shadow(0 22px 16px #47798a55);animation:giftBob 3s ease-in-out infinite}
-@keyframes giftBob{50%{transform:translateY(-8px) rotate(1deg)}}
-.gift-base{position:absolute;left:4%;right:4%;bottom:0;height:72%;border-radius:10px 10px 15px 15px;background:linear-gradient(110deg,#e9b7c9,#f7d2df 45%,#d98eaa);box-shadow:inset 9px 0 15px #fff4,inset -9px 0 13px #9b557044}
-.gift-lid{position:absolute;left:0;right:0;top:18%;height:24%;border-radius:10px;background:linear-gradient(110deg,#f5dba0,#ffedc0 50%,#d9b46e);z-index:3;transform-origin:12% 85%;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .5s}
-.ribbon-v{position:absolute;z-index:4;top:18%;bottom:0;left:43%;width:14%;background:linear-gradient(90deg,#c27a9c,#f4b8d0,#d48aa9)}
-.ribbon-h{position:absolute;z-index:4;left:0;right:0;top:40%;height:15%;background:linear-gradient(#c27a9c,#f4b8d0,#d48aa9)}
-.bow{position:absolute;z-index:5;top:-1%;left:50%;transform:translateX(-50%);width:130px;height:62px}
-.bow:before,.bow:after{content:"";position:absolute;top:7px;width:57px;height:42px;border:10px solid #e7a7bd;border-radius:60% 60% 12% 60%;background:#f8d0dc}
-.bow:before{right:58px;transform:rotate(22deg)}.bow:after{left:58px;transform:scaleX(-1) rotate(22deg)}.bow i{position:absolute;left:55px;top:22px;width:22px;height:22px;border-radius:50%;background:#f6d6df;z-index:2}
-.gift-label{position:absolute;z-index:6;bottom:18%;left:0;right:0;color:#8d5269;font:21px 'Caveat';transform:rotate(-4deg)}
-.gift-hint{position:absolute;bottom:10%;font-size:10px;letter-spacing:1px;color:#47758a;animation:pulse 1.8s infinite}
-@keyframes pulse{50%{opacity:.5}}
-.scene.opened .gift-area{opacity:0;transform:scale(.65) translateY(60px);pointer-events:none}
-.scene.opened .gift-lid{transform:translate(-40px,-150px) rotate(-28deg);opacity:0}
-.book-area{width:100%;position:relative;perspective:1800px;opacity:0;transform:translateY(55px) scale(.55) rotateX(18deg);pointer-events:none;transition:opacity .8s .25s,transform 1.05s cubic-bezier(.18,.8,.2,1) .25s}
-.scene.opened .book-area{opacity:1;transform:translateY(0) scale(1) rotateX(0);pointer-events:auto}
-.book{position:relative;width:min(91vw,440px);height:clamp(440px,64svh,570px);margin:auto;transform-style:preserve-3d;filter:drop-shadow(0 23px 17px #31546b55)}
-.book-cover{position:absolute;inset:0;border-radius:14px 20px 20px 14px;background:linear-gradient(135deg,#b66f8e,#e9a9bf 48%,#a75d7e);box-shadow:inset 0 0 0 8px #ffffff18,8px 10px 0 #80536b;transform:translateZ(-7px)}
-.book-cover:after{content:"";position:absolute;inset:13px;border:1px solid #fff8;border-radius:8px}
-.page{position:absolute;inset:0;border-radius:13px 18px 18px 13px;padding:20px 19px 24px;overflow:hidden;transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;box-shadow:inset 0 0 0 1px #fff9, inset 7px 0 12px #5e4b3210, 2px 2px 5px #5e4b3220;transition:transform .95s cubic-bezier(.2,.72,.16,1),filter .8s;display:flex;align-items:center;justify-content:center}
-.page:before{content:"";position:absolute;inset:9px;border:1px dashed #ffffff9c;border-radius:9px;pointer-events:none}
-.page.active{z-index:10;transform:rotateY(0);pointer-events:auto}
-.page.past{z-index:2;transform:rotateY(-180deg);pointer-events:none}
-.page.future{z-index:9;transform:rotateY(0);pointer-events:none}
-.page[data-color="pink"]{background:linear-gradient(135deg,#f9dce7,#f3b9cd)}
-.page[data-color="lavender"]{background:linear-gradient(135deg,#e9e0fa,#cbbbe9)}
-.page[data-color="mint"]{background:linear-gradient(135deg,#dff2e5,#a9d5bd)}
-.page[data-color="peach"]{background:linear-gradient(135deg,#ffe5cf,#f7bd9b)}
-.page[data-color="butter"]{background:linear-gradient(135deg,#fff2c9,#f4d98d)}
-.page[data-color="blue"]{background:linear-gradient(135deg,#d9effa,#9fd2eb)}
-.page:after{content:"";position:absolute;top:0;bottom:0;left:0;width:17px;background:linear-gradient(90deg,#765a4820,transparent);pointer-events:none}
-.inner{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:15px}
-.copy{width:100%;max-width:340px;padding:0 5px}
-.tag{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#86647a;margin-bottom:8px}
-.copy h2{font:600 clamp(27px,7vw,36px)/1.04 'Playfair Display',serif;color:#34445a;margin:0 0 10px}
-.copy p{font:clamp(13px,3.4vw,15px)/1.58 'DM Sans',sans-serif;color:#61534e;margin:0 auto;max-width:34ch}
-.script{font:clamp(21px,5vw,27px)/1.1 'Caveat',cursive;color:#a6537b;margin-top:9px}
-.page-no{position:absolute;bottom:15px;right:19px;font:10px 'DM Sans';color:#806c70;letter-spacing:1px}
-.sticker{position:absolute;right:16px;top:14px;transform:rotate(8deg);font:17px 'Caveat';color:#9e5575;border:1px solid #ffffffa8;padding:3px 9px;border-radius:4px}
-.popscene{position:relative;width:min(75%,260px);height:190px;perspective:650px;transform-style:preserve-3d;margin:0 auto 3px}
-.popground{position:absolute;left:4%;right:4%;bottom:7px;height:48px;border-radius:50%;background:#ffffff55;transform:rotateX(68deg);box-shadow:0 12px 18px #79576b22}
-.popheart{position:absolute;left:50%;bottom:37px;transform:translateX(-50%) translateZ(35px);font-size:clamp(90px,26vw,135px);line-height:1;color:#d86e9b;text-shadow:4px 7px 0 #a94f7b44;animation:heartPop 2.8s ease-in-out infinite}
-.popheart:before{content:"";position:absolute;z-index:-1;left:50%;top:73%;width:115px;height:55px;background:#b35d84;transform:translateX(-50%) rotateX(68deg);border-radius:50%;opacity:.45}
-@keyframes heartPop{0%,100%{transform:translateX(-50%) translateY(0) translateZ(35px) rotate(-4deg)}50%{transform:translateX(-50%) translateY(-16px) translateZ(50px) rotate(4deg)}}
-.popflower{position:absolute;bottom:35px;font-size:55px;transform:translateZ(24px);animation:flowerSway 3s ease-in-out infinite}.popflower.left{left:2%;animation-delay:-1s}.popflower.right{right:2%;animation-delay:-2s}
-@keyframes flowerSway{50%{transform:translateZ(24px) rotate(12deg) translateY(-9px)}}
-.popbook{position:relative;width:200px;height:160px;margin:auto;perspective:500px}
-.popbook .popbase{position:absolute;bottom:8px;left:10px;right:10px;height:16px;background:#8c668d;border-radius:4px;transform:rotateX(62deg)}
-.popbook .popleaf{position:absolute;bottom:20px;left:50%;width:88px;height:125px;background:#fff8e9;border:2px solid #d6bda8;border-radius:6px 12px 4px 4px;transform-origin:bottom center;box-shadow:0 4px 7px #49364b33}
-.popbook .popleaf.l{transform:translateX(-98%) rotateY(-28deg) rotateZ(-5deg);background:#ffe8d7}
-.popbook .popleaf.r{transform:rotateY(28deg) rotateZ(5deg);background:#fff4df}
-.popbook .popheart2{position:absolute;z-index:3;left:50%;top:12px;transform:translateX(-50%);font-size:72px;animation:heartPop 2.4s infinite}
-.polaroid{width:min(66%,205px);padding:7px 7px 25px;background:white;box-shadow:0 8px 19px #51463f25;transform:rotate(-3deg);position:relative;margin:0 auto}
-.polaroid img,.placeholder{width:100%;aspect-ratio:4/3;object-fit:cover;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff0d4,#f7dce6);font-size:52px;color:#d3a6a8}
-.polaroid img.photo-file{display:block;height:auto}
-.photo-caption{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:16px 'Caveat';color:#8c7a6a}
-.duo{display:flex;align-items:center;justify-content:center;gap:9px}.duo .polaroid{width:47%;padding:5px 5px 22px}.duo .placeholder{font-size:30px}
-.navhint{font:12px 'Caveat';color:#527b8d;margin-top:8px}
-.cat-wrap{position:absolute;z-index:14;right:0;bottom:0;width:clamp(140px,40vw,185px);height:clamp(115px,33vw,150px);opacity:0;transform:translate(55px,30px) scale(.6);pointer-events:auto;cursor:pointer;touch-action:manipulation;transition:opacity .5s}
-.scene.opened .cat-wrap{opacity:1}.scene.opened .cat{animation:catEntrance 1s cubic-bezier(.2,.8,.2,1) .35s both}
-@keyframes catEntrance{from{transform:translate(70px,30px) scale(.5)}65%{transform:translate(-4px,-12px) scale(1.1)}to{transform:translate(0,0) scale(1)}}
-.cat{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 5px #31546b44)}
-.cat-body{transform-origin:140px 150px;animation:catBreath 1.8s ease-in-out infinite}
-.cat-head{transform-origin:220px 103px;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.cat-tail{transform-origin:45px 135px;animation:tailWag 2.8s ease-in-out infinite}
-@keyframes catBreath{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-7px) scaleY(1.045)}}
-@keyframes tailWag{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}
-.cat-wrap.look .cat-head{transform:rotate(-18deg) translate(-6px,-8px)}
-.cat-wrap.awake .eyes-closed{opacity:0}.eyes-open{opacity:0}.cat-wrap.awake .eyes-open{opacity:1}
-.cat-wrap.walk .cat{animation:catWalk 1.15s ease-in-out 2 alternate  !important}
-.cat-wrap.play .cat{animation:catPlay .7s ease-in-out 3 !important}
-.cat-wrap.sleep .cat-head{transform:rotate(8deg) translateY(5px)}
-@keyframes catWalk{0%{transform:translateX(22px) rotate(2deg)}50%{transform:translateX(-10px) translateY(-12px) rotate(-3deg)}100%{transform:translateX(-30px) translateY(0) rotate(2deg)}}
-@keyframes catPlay{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-28px) rotate(-8deg)}}
-.cat-wrap.awake .cat-head{transform:rotate(5deg) translateY(-7px)}
-.cat-wrap.blink .cat-head{transform:rotate(-4deg) translateY(-3px)}
-.sleepy,.wafle-name,.speech{position:absolute;z-index:4;font-family:'Caveat';opacity:0;transition:opacity .3s}
-.sleepy{right:1px;top:-8px;color:#fff;font-size:19px}.wafle-name{bottom:0;right:15px;color:#fff4d4;font-size:18px;text-shadow:0 2px 4px #345}
-.speech{left:-82px;top:-18px;padding:6px 10px;background:#fffdf1;border-radius:13px 13px 13px 3px;color:#77566a;font-size:16px;box-shadow:0 4px 12px #3453}
-.cat-wrap.sleep .sleepy{opacity:1}.cat-wrap.talk .speech{opacity:1}
-.cat-wrap.pounce .cat{animation:catPounce .9s ease both !important}
-@keyframes catPounce{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translate(-30px,-85px) rotate(-12deg)}70%{transform:translate(5px,-15px) rotate(8deg)}}
-.butterfly{position:absolute;z-index:13;right:7%;bottom:30%;font-size:25px;opacity:0;pointer-events:none}
-.scene.opened .butterfly{animation:butterfly 8s ease-in-out 4s infinite}
-@keyframes butterfly{0%,100%{opacity:0;transform:translate(25px,20px) rotate(0)}10%,85%{opacity:1}45%{transform:translate(-180px,-100px) rotate(25deg)}70%{transform:translate(-80px,-160px) rotate(-20deg)}}
-.heart-float{position:absolute;z-index:15;right:35%;bottom:22%;font-size:22px;color:#e875a0;opacity:0;pointer-events:none}
-.scene.opened .heart-float{animation:heartRise 4s ease 5s infinite}
-@keyframes heartRise{0%{opacity:0;transform:translateY(12px) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translateY(-65px) scale(1.3)}}
-.footer{font:11px 'DM Sans';color:#47758a;margin-top:2px}
-@media(max-width:390px){.book{height:clamp(420px,62svh,520px);width:90vw}.page{padding:17px 15px 23px}.popscene{height:160px}.copy p{font-size:12.5px}.scene{padding-bottom:100px}}
-@media(max-height:700px){.book{height:410px}.scene{min-height:550px}}
-@media(prefers-reduced-motion:reduce){.cat-body,.cat-tail{animation-duration:2.4s}.cloud,.birds{animation-duration:70s}}
+.cloud{position:fixed;z-index:0;color:#fff;font-size:clamp(48px,11vw,82px);opacity:.82;filter:drop-shadow(0 7px 7px #508ca044);animation:cloud 48s linear infinite;pointer-events:none}.c1{top:8%;left:-18%}.c2{top:29%;left:-25%;font-size:54px;animation-duration:62s;animation-delay:-23s}.c3{bottom:6%;left:-30%;animation-duration:70s;animation-delay:-38s}@keyframes cloud{to{transform:translateX(155vw)}}
+.birds{position:fixed;z-index:1;top:16%;left:-35vw;width:155px;height:55px;opacity:0;pointer-events:none;color:#345e77;filter:drop-shadow(0 2px 2px #fff9);animation:fly 18s linear 1s infinite}.birds.b2{top:31%;width:115px;animation-duration:23s;animation-delay:8s}.birds svg{width:100%;height:100%}.birds path{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}@keyframes fly{0%{opacity:0;transform:translateX(-10vw) translateY(10px)}8%,88%{opacity:.9}50%{transform:translateX(65vw) translateY(-22px)}100%{opacity:0;transform:translateX(145vw) translateY(8px)}}
+.wrap{width:min(100%,520px);position:relative;z-index:2;text-align:center}.eyebrow{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#47758a;font-weight:700}h1{font:600 clamp(27px,7vw,38px)/1.1 'Playfair Display',serif;margin:7px 0 3px;color:#315a72}.subtitle{font:19px 'Caveat',cursive;color:#527b8d;margin:0 0 9px}
+.scene{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;min-height:0;isolation:isolate}.gift-area{position:absolute;inset:0 0 130px;display:flex;align-items:center;justify-content:center;z-index:50;transition:opacity .7s,transform .9s;cursor:pointer}.gift{position:relative;width:min(66vw,270px);height:210px;filter:drop-shadow(0 22px 16px #47798a55);animation:giftBob 3s ease-in-out infinite}@keyframes giftBob{50%{transform:translateY(-8px) rotate(1deg)}}.gift-base{position:absolute;left:4%;right:4%;bottom:0;height:72%;border-radius:10px 10px 15px 15px;background:linear-gradient(110deg,#e9b7c9,#f7d2df 45%,#d98eaa);box-shadow:inset 9px 0 15px #fff4,inset -9px 0 13px #9b557044}.gift-lid{position:absolute;left:0;right:0;top:18%;height:24%;border-radius:10px;background:linear-gradient(110deg,#f5dba0,#ffedc0 50%,#d9b46e);z-index:3;transform-origin:12% 85%;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .5s}.ribbon-v{position:absolute;z-index:4;top:18%;bottom:0;left:43%;width:14%;background:linear-gradient(90deg,#c27a9c,#f4b8d0,#d48aa9)}.ribbon-h{position:absolute;z-index:4;left:0;right:0;top:40%;height:15%;background:linear-gradient(#c27a9c,#f4b8d0,#d48aa9)}.bow{position:absolute;z-index:5;top:-1%;left:50%;transform:translateX(-50%);width:130px;height:62px}.bow:before,.bow:after{content:"";position:absolute;top:7px;width:57px;height:42px;border:10px solid #e7a7bd;border-radius:60% 60% 12% 60%;background:#f8d0dc}.bow:before{right:58px;transform:rotate(22deg)}.bow:after{left:58px;transform:scaleX(-1) rotate(22deg)}.bow i{position:absolute;left:55px;top:22px;width:22px;height:22px;border-radius:50%;background:#f6d6df;z-index:2}.gift-label{position:absolute;z-index:6;bottom:18%;left:0;right:0;color:#8d5269;font:21px 'Caveat';transform:rotate(-4deg)}.gift-hint{position:absolute;bottom:8%;font-size:10px;letter-spacing:1px;color:#47758a;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.5}}
+.scene.opened .gift-area{opacity:0;transform:scale(.65) translateY(60px);pointer-events:none}.scene.opened .gift-lid{transform:translate(-40px,-150px) rotate(-28deg);opacity:0}
+.book-area{width:100%;position:relative;perspective:1800px;opacity:0;transform:translateY(65px) scale(.6) rotateX(18deg);pointer-events:none;transition:opacity .8s .2s,transform 1.05s cubic-bezier(.18,.8,.2,1) .2s}.scene.opened .book-area{opacity:1;transform:none;pointer-events:auto}
+.book{position:relative;width:min(91vw,440px);height:clamp(425px,59svh,535px);margin:auto;transform-style:preserve-3d;filter:drop-shadow(0 22px 18px #31546b55)}.book-cover{position:absolute;inset:0;border-radius:14px 20px 20px 14px;background:linear-gradient(135deg,#9f5b7c,#e5a2bc 48%,#9e5879);box-shadow:inset 0 0 0 8px #ffffff18,8px 10px 0 #80536b;transform:translateZ(-8px)}.book-cover:after{content:"";position:absolute;inset:13px;border:1px solid #fff8;border-radius:8px}
+.page{position:absolute;inset:0;border-radius:13px 18px 18px 13px;padding:20px 19px 26px;overflow:hidden;transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;box-shadow:inset 0 0 0 1px #fff9,inset 7px 0 12px #5e4b3210,2px 2px 5px #5e4b3220;display:flex;align-items:center;justify-content:center;transition:transform 1.05s cubic-bezier(.2,.72,.16,1),box-shadow 1s;will-change:transform}.page:before{content:"";position:absolute;inset:9px;border:1px dashed #ffffff9c;border-radius:9px;pointer-events:none}.page:after{content:"";position:absolute;top:0;bottom:0;left:0;width:17px;background:linear-gradient(90deg,#765a4820,transparent);pointer-events:none}.page[data-color="pink"]{background:linear-gradient(135deg,#fbe4ec,#f2b7cc)}.page[data-color="lavender"]{background:linear-gradient(135deg,#eee7ff,#cbbbe9)}.page[data-color="mint"]{background:linear-gradient(135deg,#e4f5e9,#b3d9c0)}.page[data-color="peach"]{background:linear-gradient(135deg,#ffead9,#f5bd9e)}.page[data-color="butter"]{background:linear-gradient(135deg,#fff5d4,#f2dc98)}.page[data-color="blue"]{background:linear-gradient(135deg,#e1f3fc,#a9d5eb)}
+/* Las hojas conservan su orden. La hoja superior gira físicamente al pasarla. */
+.page{z-index:calc(20 - var(--n,0));transform:rotateY(0deg)}.page.flipped{transform:rotateY(-180deg);box-shadow:inset -8px 0 14px #49364b22, -8px 5px 12px #49364b20}.page.flipping{z-index:40!important}.page .inner{opacity:1;transition:opacity .35s .15s}.page.flipped .inner{opacity:.18}
+.inner{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:13px}.copy{width:100%;max-width:340px;padding:0 5px}.tag{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#86647a;margin-bottom:8px}.copy h2{font:600 clamp(26px,6.7vw,35px)/1.04 'Playfair Display',serif;color:#34445a;margin:0 0 10px}.copy p{font:clamp(12.5px,3.3vw,14.5px)/1.55 'DM Sans',sans-serif;color:#61534e;margin:0 auto;max-width:34ch}.script{font:clamp(20px,5vw,26px)/1.1 'Caveat',cursive;color:#a6537b;margin-top:9px}.page-no{position:absolute;bottom:15px;right:19px;font:10px 'DM Sans';color:#806c70;letter-spacing:1px}.sticker{position:absolute;right:16px;top:14px;transform:rotate(8deg);font:17px 'Caveat';color:#9e5575;border:1px solid #ffffffa8;padding:3px 9px;border-radius:4px}
+.popscene{position:relative;width:min(75%,260px);height:165px;perspective:650px;transform-style:preserve-3d;margin:0 auto 1px}.popground{position:absolute;left:4%;right:4%;bottom:7px;height:48px;border-radius:50%;background:#ffffff55;transform:rotateX(68deg);box-shadow:0 12px 18px #79576b22}.popheart{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-size:clamp(88px,25vw,130px);line-height:1;color:#d86e9b;text-shadow:4px 7px 0 #a94f7b44;animation:heartPop 2.8s ease-in-out infinite}@keyframes heartPop{0%,100%{translate:0 0;rotate:-4deg}50%{translate:0 -16px;rotate:4deg}}.popflower{position:absolute;bottom:32px;font-size:54px;animation:flowerSway 3s ease-in-out infinite}.popflower.left{left:2%}.popflower.right{right:2%;animation-delay:-1.5s}@keyframes flowerSway{50%{transform:rotate(12deg) translateY(-9px)}}
+.popbook{position:relative;width:200px;height:150px;margin:auto;perspective:500px}.popbook .popbase{position:absolute;bottom:8px;left:10px;right:10px;height:16px;background:#8c668d;border-radius:4px;transform:rotateX(62deg)}.popbook .popleaf{position:absolute;bottom:20px;left:50%;width:88px;height:115px;background:#fff8e9;border:2px solid #d6bda8;border-radius:6px 12px 4px 4px;transform-origin:bottom center;box-shadow:0 4px 7px #49364b33}.popbook .popleaf.l{transform:translateX(-98%) rotateY(-28deg) rotateZ(-5deg);background:#ffe8d7}.popbook .popleaf.r{transform:rotateY(28deg) rotateZ(5deg);background:#fff4df}.popbook .popheart2{position:absolute;z-index:3;left:50%;top:10px;transform:translateX(-50%);font-size:72px;animation:heartPop 2.4s infinite}
+.polaroid{animation:photoFloat 4s ease-in-out infinite; width:min(66%,205px);padding:7px 7px 25px;background:white;box-shadow:0 8px 19px #51463f25;transform:rotate(-3deg);position:relative;margin:0 auto}.polaroid img,.placeholder{width:100%;aspect-ratio:4/3;object-fit:cover;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff0d4,#f7dce6);font-size:40px;color:#d3a6a8}.photo-caption{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:16px 'Caveat';color:#8c7a6a}.duo{display:flex;align-items:center;justify-content:center;gap:9px}.duo .polaroid{width:47%;padding:5px 5px 22px}.duo .polaroid:nth-child(2){animation-delay:-1.8s}@keyframes photoFloat{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -7px;rotate:-1deg}}.popbook .popleaf.l{animation:leafLeft 3s ease-in-out infinite alternate}.popbook .popleaf.r{animation:leafRight 3s ease-in-out -1.5s infinite alternate}@keyframes leafLeft{to{transform:translateX(-98%) translateY(-7px) rotateY(-18deg) rotateZ(-5deg)}}@keyframes leafRight{to{transform:translateY(-7px) rotateY(18deg) rotateZ(5deg)}}
+.navrow{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px auto 0}.navbtn{border:1px solid #ffffffb8;background:#ffffffa8;color:#426b7d;border-radius:30px;padding:8px 15px;font:600 12px 'DM Sans';box-shadow:0 4px 12px #416b7c18;cursor:pointer}.navbtn:disabled{opacity:.35}.dots{font-size:11px;letter-spacing:4px;color:#527b8d}.navhint{font:12px 'Caveat';color:#527b8d;margin:6px 0 0}
+/* Wafle tiene su propio escenario inferior: jamás se superpone al texto del libro. */
+.cat-stage{position:relative;width:min(91vw,440px);height:128px;margin:2px auto 0;overflow:hidden;border-bottom:2px solid #ffffff88;border-radius:0 0 45% 45%;opacity:0;transition:opacity .5s .6s;pointer-events:none}.scene.opened .cat-stage{opacity:1}.cat-stage:before{content:"";position:absolute;left:2%;right:2%;bottom:2px;height:20px;border-radius:50%;background:#ffffff55;filter:blur(7px)}.cat-runner{position:absolute;left:0;bottom:5px;width:135px;height:112px;transform:translateX(0);pointer-events:auto;cursor:pointer;touch-action:manipulation}.cat-runner.walking{animation:catAcross 7.2s ease-in-out 1 forwards}.cat{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 4px #31546b38)}@keyframes catAcross{0%{left:0}12%{left:2%}45%{left:43%}55%{left:50%}100%{left:calc(100% - 135px)}}
+.cat-body{transform-origin:80px 82px;animation:catBreath 1.8s ease-in-out infinite}.cat-tail{transform-origin:25px 65px;animation:tailWag 1.2s ease-in-out infinite}.leg{transform-box:fill-box;transform-origin:top center;animation:legWalk .25s ease-in-out infinite alternate}.leg.back{animation-delay:-.25s}.cat-runner.paused .leg{animation-play-state:paused}@keyframes catBreath{50%{transform:translateY(-2px) scaleY(1.025)}}@keyframes tailWag{50%{transform:rotate(15deg)}}@keyframes legWalk{to{transform:rotate(24deg) translateY(2px)}}.cat-runner.sleeping .leg{animation:none}.cat-runner.sleeping .cat-body{animation:catSleep 2.2s ease-in-out infinite}@keyframes catSleep{50%{transform:translateY(3px) scaleY(.97)}}.cat-eyes-closed{opacity:0}.cat-runner.sleeping .cat-eyes-open{opacity:0}.cat-runner.sleeping .cat-eyes-closed{opacity:1}.cat-eyes-open{opacity:1}.cat-eyes-closed{opacity:0}.cat-head{transform-origin:91px 42px;transition:transform .6s}.cat-runner.looking .cat-head{transform:rotate(-13deg) translateY(-4px)}.speech{position:absolute;z-index:5;left:0;top:0;transform:translateY(-5px);padding:5px 9px;background:#fffdf1;border-radius:12px 12px 12px 3px;color:#77566a;font:16px 'Caveat';box-shadow:0 4px 12px #3453;opacity:0;transition:opacity .25s;white-space:nowrap}.cat-runner.talk .speech{opacity:1}.sleepy{position:absolute;right:0;top:-9px;color:#fff;font:18px 'Caveat';opacity:0}.cat-runner.sleeping .sleepy{opacity:1;animation:zzz 1.8s ease-in-out infinite}@keyframes zzz{50%{transform:translate(5px,-8px);opacity:.55}}.wafle-name{position:absolute;bottom:-2px;right:4px;color:#fff4d4;font:16px 'Caveat';text-shadow:0 2px 4px #345}
+.footer{font:11px 'DM Sans';color:#47758a;margin-top:6px}.scene:not(.opened) .navrow,.scene:not(.opened) .navhint{visibility:hidden}
+@media(max-width:390px){.book{height:clamp(410px,57svh,500px);width:90vw}.page{padding:16px 14px 24px}.popscene{height:145px}.copy p{font-size:12.2px}.cat-stage{height:115px}.cat-runner{width:122px;height:102px}}
+@media(max-height:700px){body{align-items:flex-start}.book{height:390px}.cat-stage{height:105px}.subtitle{margin-bottom:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="cloud c1">☁</div><div class="cloud c2">☁</div><div class="cloud c3">☁</div>
-<div class="birds"><svg viewBox="0 0 170 60"><path d="M4 34 Q24 4 45 31 Q63 5 82 29 Q104 2 124 28 Q145 9 166 25"/></svg></div>
-<div class="birds b2"><svg viewBox="0 0 170 60"><path d="M4 34 Q24 4 45 31 Q63 5 82 29 Q104 2 124 28 Q145 9 166 25"/></svg></div>
-<main class="wrap">
- <div class="eyebrow">un detalle hecho con amor</div><h1>Un regalo para ti ♡</h1><p class="subtitle" id="subtitle">Hay algo especial esperándote...</p>
- <section class="scene" id="scene">
-  <div class="gift-area" id="giftArea"><div class="gift" id="gift" role="button" tabindex="0" aria-label="Abrir regalo">
-   <div class="gift-base"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="gift-lid"></div><div class="bow"><i></i></div><div class="gift-label">para ti, con cariño ♡</div>
-  </div><div class="gift-hint">✧ TOCA EL REGALO PARA ABRIRLO ✧</div></div>
-  <div class="book-area"><div class="book" id="book"><div class="book-cover"></div>
-   <article class="page active" data-color="pink">
-    <div class="inner"><div class="popscene"><div class="popground"></div><span class="popflower left">✿</span><span class="popflower right">✿</span><span class="popheart">♡</span></div><div class="copy"><div class="tag">para mi persona favorita</div><h2>Un poquito de nosotros</h2><p>Guardé aquí un poquito de lo que siento: recuerdos, sonrisas y todo eso bonito que aparece cuando pienso en ti.</p><div class="script">hecho con amor ♡</div></div></div><span class="page-no">01 · PORTADA</span>
-   </article>
-   <article class="page future" data-color="lavender">
-    <div class="inner"><div class="popscene"><div class="popground"></div><div class="popbook"><div class="popbase"></div><div class="popleaf l"></div><div class="popleaf r"></div><div class="popheart2">♡</div></div></div><div class="copy"><div class="tag">una nota para ti</div><h2>Lo que significas</h2><p>Hay personas que llegan despacito y convierten lo cotidiano en algo extraordinario. Tú haces que una charla cualquiera, una risa inesperada o simplemente estar cerca se vuelvan mis momentos favoritos.</p><div class="script">qué bonito coincidir contigo.</div></div></div><span class="sticker">te quiero</span><span class="page-no">02 · CON CARIÑO</span>
-   </article>
-   <article class="page future" data-color="mint">
-    <div class="inner"><div class="polaroid"><img class="photo-file" src="assets/foto1.jpg" alt="Nuestro recuerdo"><div class="photo-caption">nuestro recuerdo</div></div><div class="copy"><div class="tag">nuestros momentos</div><h2>Instantes felices</h2><p>Cada fotografía guarda un instante; juntas cuentan una historia que me encanta seguir escribiendo a tu lado.</p><div class="script">sonrisas para guardar ✧</div></div></div><span class="page-no">03 · RECUERDOS</span>
-   </article>
-   <article class="page future" data-color="peach">
-    <div class="inner"><div class="duo"><div class="polaroid"><img class="photo-file" src="assets/foto2.jpg" alt="Tú y yo"><div class="photo-caption">tú + yo</div></div><div class="polaroid"><img class="photo-file" src="assets/foto3.jpg" alt="Otro día feliz"><div class="photo-caption">otro día feliz</div></div></div><div class="copy"><div class="tag">mis días favoritos</div><h2>Contigo</h2><p>No necesito un día perfecto ni un plan enorme. Si estás tú, hasta lo más sencillo encuentra la forma de convertirse en un recuerdo precioso.</p><div class="script">mi lugar bonito ♡</div></div></div><span class="page-no">04 · TÚ Y YO</span>
-   </article>
-   <article class="page future" data-color="butter">
-    <div class="inner"><div class="popscene"><div class="popground"></div><span class="popflower left">🌼</span><span class="popflower right">🌷</span><span class="popheart">☀</span></div><div class="copy"><div class="tag">y esto no termina aquí</div><h2>Por muchas páginas más</h2><p>Que nunca nos falten motivos para reír, abrazos que duren un poquito más y nuevos recuerdos que algún día queramos volver a abrir como estas páginas.</p><div class="script">te elegiría en cada capítulo. ♡</div></div></div><span class="page-no">05 · SIEMPRE</span>
-   </article>
-   <article class="page future" data-color="blue">
-    <div class="inner"><div class="popscene"><div class="popground"></div><span class="popflower left">☁</span><span class="popflower right">✦</span><span class="popheart">♡</span></div><div class="copy"><div class="tag">un último detallito</div><h2>Siempre tú</h2><p>Gracias por ser parte de mis días y por llenar de color páginas que todavía nos faltan por vivir.</p><div class="script">fin... o mejor, comienzo. ♡</div></div></div><span class="page-no">06 · CONTINUARÁ</span>
-   </article>
-  </div></div>
-  <div class="butterfly">🦋</div><div class="heart-float">♡</div>
-  <div class="cat-wrap sleep" id="wafle" role="button" tabindex="0" aria-label="Toca a Wafle para interactuar"><div class="speech" id="speech">¡Miau! ♡</div><div class="sleepy">Z z z</div><div class="wafle-name">Wafle ♡</div>
-   <svg class="cat" viewBox="0 0 280 205" aria-label="Wafle, gato naranja">
-    <defs><linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffbd58"/><stop offset=".5" stop-color="#f28a2e"/><stop offset="1" stop-color="#d96520"/></linearGradient><linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe0ad"/><stop offset="1" stop-color="#f4b76e"/></linearGradient></defs>
-    <ellipse cx="140" cy="188" rx="112" ry="10" fill="#315d75" opacity=".18"/>
-    <path class="cat-tail" d="M61 153 C18 170 13 130 36 116 C53 105 68 117 59 132" fill="none" stroke="#e87525" stroke-width="19" stroke-linecap="round"/>
-    <g class="cat-body"><path d="M53 130 C55 91 102 73 163 87 C213 98 235 132 213 161 C192 185 92 186 62 163 C53 155 50 141 53 130Z" fill="url(#fur)" stroke="#bd5b20" stroke-width="2.5"/>
-     <path d="M84 150 Q135 129 188 158 Q170 177 111 178Z" fill="url(#cream)"/>
-     <path d="M103 91 Q118 112 105 135 M137 86 Q151 110 138 135 M171 92 Q184 113 174 134" fill="none" stroke="#bd5b20" stroke-width="7" stroke-linecap="round"/>
-     <path d="M78 166 Q93 153 112 167 Q119 180 100 183 Q80 182 78 166Z M166 165 Q183 153 202 166 Q209 179 190 183 Q170 182 166 165Z" fill="#f9c783" stroke="#c86a2c" stroke-width="2"/>
-    </g>
-    <g class="cat-head"><path d="M172 70 L173 31 Q176 17 188 29 L211 55Z M224 56 L251 28 Q263 19 265 36 L259 77Z" fill="url(#fur)" stroke="#bd5b20" stroke-width="2.5"/>
-     <path d="M181 48 L181 34 L194 54Z M237 51 L256 33 L252 62Z" fill="#e98d86"/>
-     <path d="M178 75 C184 45 215 38 242 53 C267 68 271 103 252 125 C232 148 192 143 176 119 C166 104 168 87 178 75Z" fill="url(#fur)" stroke="#bd5b20" stroke-width="2.5"/>
-     <path d="M192 111 Q208 101 221 112 Q235 100 251 111 Q245 137 220 139 Q197 136 192 111Z" fill="url(#cream)"/>
-     <g class="eyes-closed"><path d="M192 91 Q202 83 211 91 M230 91 Q240 83 249 91" fill="none" stroke="#54362a" stroke-width="4" stroke-linecap="round"/></g><g class="eyes-open"><ellipse cx="202" cy="91" rx="7" ry="9" fill="#fff4d7"/><ellipse cx="240" cy="91" rx="7" ry="9" fill="#fff4d7"/><ellipse cx="204" cy="92" rx="3.8" ry="6" fill="#493126"/><ellipse cx="242" cy="92" rx="3.8" ry="6" fill="#493126"/><circle cx="205" cy="89" r="1.5" fill="white"/><circle cx="243" cy="89" r="1.5" fill="white"/></g>
-     <ellipse cx="220" cy="108" rx="5" ry="4" fill="#a64f4c"/><path d="M220 112 Q212 121 205 114 M220 112 Q228 121 235 114" fill="none" stroke="#784739" stroke-width="2" stroke-linecap="round"/>
-     <path d="M190 110 L167 106 M190 117 L168 121 M250 110 L271 105 M250 117 L270 122" stroke="#fff0d8" stroke-width="1.8" stroke-linecap="round"/>
-     <path d="M202 57 Q211 68 216 58 M226 54 Q235 65 241 55" fill="none" stroke="#bd5b20" stroke-width="5" stroke-linecap="round"/>
-    </g>
-   </svg>
-  </div>
- </section>
- <div class="navhint" id="navhint">Desliza el libro para pasar las páginas ♡</div>
- <audio id="music" src="assets/musica.mp3" preload="auto" loop></audio>
- <div class="footer">un detalle pequeñito para alguien especial ✧</div>
-</main>
+<div class="birds"><svg viewBox="0 0 170 60"><path d="M4 34 Q24 4 45 31 Q63 5 82 29 Q104 2 124 28 Q145 9 166 25"/></svg></div><div class="birds b2"><svg viewBox="0 0 170 60"><path d="M4 34 Q24 4 45 31 Q63 5 82 29 Q104 2 124 28 Q145 9 166 25"/></svg></div>
+<main class="wrap"><div class="eyebrow">un detalle hecho con amor</div><h1>Un regalo para ti ♡</h1><p class="subtitle" id="subtitle">Hay algo especial esperándote...</p>
+<section class="scene" id="scene">
+ <div class="gift-area"><div class="gift" id="gift" role="button" tabindex="0" aria-label="Abrir regalo"><div class="gift-base"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="gift-lid"></div><div class="bow"><i></i></div><div class="gift-label">para ti, con cariño ♡</div></div><div class="gift-hint">✧ TOCA EL REGALO PARA ABRIRLO ✧</div></div>
+ <div class="book-area"><div class="book" id="book"><div class="book-cover"></div>
+  <article class="page" data-n="0" data-color="pink"><div class="inner"><div class="popscene"><div class="popground"></div><span class="popflower left">✿</span><span class="popflower right">✿</span><span class="popheart">♡</span></div><div class="copy"><div class="tag">para mi persona favorita</div><h2>Un poquito de nosotros</h2><p>Guardé aquí un poquito de lo que siento: recuerdos, sonrisas y todo eso bonito que aparece cuando pienso en ti.</p><div class="script">hecho con amor ♡</div></div></div><span class="page-no">01 · PORTADA</span></article>
+  <article class="page" data-n="1" data-color="lavender"><div class="inner"><div class="popscene"><div class="popground"></div><div class="popbook"><div class="popbase"></div><div class="popleaf l"></div><div class="popleaf r"></div><div class="popheart2">♡</div></div></div><div class="copy"><div class="tag">una nota para ti</div><h2>Lo que significas</h2><p>Hay personas que llegan despacito y convierten lo cotidiano en algo extraordinario. Tú haces que una charla cualquiera, una risa inesperada o simplemente estar cerca se vuelvan mis momentos favoritos.</p><div class="script">qué bonito coincidir contigo.</div></div></div><span class="sticker">te quiero</span><span class="page-no">02 · CON CARIÑO</span></article>
+  <article class="page" data-n="2" data-color="mint"><div class="inner"><div class="polaroid"><img src="assets/foto1.jpg" alt="Nuestro recuerdo"><div class="photo-caption">nuestro recuerdo</div></div><div class="copy"><div class="tag">nuestros momentos</div><h2>Instantes felices</h2><p>Cada fotografía guarda un instante; juntas cuentan una historia que me encanta seguir escribiendo a tu lado.</p><div class="script">sonrisas para guardar ✧</div></div></div><span class="page-no">03 · RECUERDOS</span></article>
+  <article class="page" data-n="3" data-color="peach"><div class="inner"><div class="duo"><div class="polaroid"><img src="assets/foto2.jpg" alt="Tú y yo"><div class="photo-caption">tú + yo</div></div><div class="polaroid"><img src="assets/foto3.jpg" alt="Otro día feliz"><div class="photo-caption">otro día feliz</div></div></div><div class="copy"><div class="tag">mis días favoritos</div><h2>Contigo</h2><p>No necesito un día perfecto ni un plan enorme. Si estás tú, hasta lo más sencillo encuentra la forma de convertirse en un recuerdo precioso.</p><div class="script">mi lugar bonito ♡</div></div></div><span class="page-no">04 · TÚ Y YO</span></article>
+  <article class="page" data-n="4" data-color="butter"><div class="inner"><div class="popscene"><div class="popground"></div><span class="popflower left">🌼</span><span class="popflower right">🌷</span><span class="popheart">☀</span></div><div class="copy"><div class="tag">y esto no termina aquí</div><h2>Por muchas páginas más</h2><p>Que nunca nos falten motivos para reír, abrazos que duren un poquito más y nuevos recuerdos que algún día queramos volver a abrir como estas páginas.</p><div class="script">te elegiría en cada capítulo. ♡</div></div></div><span class="page-no">05 · SIEMPRE</span></article>
+  <article class="page" data-n="5" data-color="blue"><div class="inner"><div class="popscene"><div class="popground"></div><span class="popflower left">☁</span><span class="popflower right">✦</span><span class="popheart">♡</span></div><div class="copy"><div class="tag">un último detallito</div><h2>Siempre tú</h2><p>Gracias por ser parte de mis días y por llenar de color páginas que todavía nos faltan por vivir.</p><div class="script">fin... o mejor, comienzo. ♡</div></div></div><span class="page-no">06 · CONTINUARÁ</span></article>
+ </div></div>
+ <div class="navrow"><button class="navbtn" id="prev" disabled>‹ Anterior</button><span class="dots" id="dots">● ○ ○ ○ ○ ○</span><button class="navbtn" id="next">Siguiente ›</button></div><div class="navhint" id="navhint">Toca «Siguiente» o desliza la hoja ♡</div>
+ <div class="cat-stage" id="catStage"><div class="cat-runner sleeping" id="wafle" role="button" tabindex="0" aria-label="Toca a Wafle para despertarlo"><div class="speech" id="speech">¡Miau! ♡</div><div class="sleepy">Z z z</div><div class="wafle-name">Wafle ♡</div>
+ <svg class="cat" viewBox="0 0 150 115" aria-label="Gato naranja Wafle"><defs><linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc66b"/><stop offset=".55" stop-color="#f18b31"/><stop offset="1" stop-color="#d96925"/></linearGradient><linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe5b8"/><stop offset="1" stop-color="#efb86f"/></linearGradient></defs>
+ <path class="cat-tail" d="M30 72 C8 78 4 53 18 43 C28 35 39 44 33 54" fill="none" stroke="#e97827" stroke-width="10" stroke-linecap="round"/>
+ <g class="cat-body"><path d="M18 57 Q30 35 78 44 Q111 48 119 71 Q120 91 93 95 L34 94 Q12 87 18 57Z" fill="url(#fur)" stroke="#bd5b20" stroke-width="2"/><path d="M40 78 Q70 69 99 82 Q88 95 55 91Z" fill="url(#cream)"/><path d="M42 47 Q49 58 44 69 M62 44 Q70 56 65 69 M83 47 Q90 59 85 70" fill="none" stroke="#bd5b20" stroke-width="4.5" stroke-linecap="round"/>
+ <g class="leg back"><path d="M36 78 L35 96 Q36 101 44 100 L48 96 L47 79Z" fill="#e87929" stroke="#bd5b20" stroke-width="1.5"/></g><g class="leg"><path d="M82 81 L81 98 Q83 103 91 100 L94 96 L93 82Z" fill="#ed8a35" stroke="#bd5b20" stroke-width="1.5"/></g></g>
+ <g class="cat-head"><path d="M87 48 L89 19 Q91 10 100 20 L111 39Z M116 40 L132 18 Q140 14 140 25 L137 51Z" fill="url(#fur)" stroke="#bd5b20" stroke-width="2"/><path d="M95 32 L96 23 L103 37Z M124 35 L135 22 L132 43Z" fill="#e98d86"/><path d="M88 48 Q94 29 116 30 Q140 32 143 54 Q146 78 126 84 Q101 88 89 69 Q82 58 88 48Z" fill="url(#fur)" stroke="#bd5b20" stroke-width="2"/><path d="M101 65 Q113 59 122 65 Q133 60 139 67 Q134 82 120 82 Q105 80 101 65Z" fill="url(#cream)"/><g class="cat-eyes-open"><ellipse cx="105" cy="53" rx="4.5" ry="6" fill="#fff4d7"/><ellipse cx="129" cy="53" rx="4.5" ry="6" fill="#fff4d7"/><ellipse cx="106" cy="54" rx="2.3" ry="4" fill="#493126"/><ellipse cx="130" cy="54" rx="2.3" ry="4" fill="#493126"/></g><g class="cat-eyes-closed"><path d="M100 54 Q105 59 110 54 M124 54 Q129 59 134 54" fill="none" stroke="#54362a" stroke-width="2.5" stroke-linecap="round"/></g><ellipse cx="118" cy="66" rx="3.5" ry="2.8" fill="#a64f4c"/><path d="M118 69 Q113 74 108 70 M118 69 Q123 74 128 70" fill="none" stroke="#784739" stroke-width="1.5" stroke-linecap="round"/><path d="M104 36 Q110 44 114 36 M120 35 Q126 43 130 35" fill="none" stroke="#bd5b20" stroke-width="3.5" stroke-linecap="round"/></g></svg></div></div>
+</section><audio id="music" src="assets/musica.mp3" preload="auto" loop></audio><div class="footer">un detalle pequeñito para alguien especial ✧</div></main>
 <script>
 (()=>{
- const scene=document.getElementById('scene'),gift=document.getElementById('gift'),book=document.getElementById('book');
- const pages=[...document.querySelectorAll('.page')],music=document.getElementById('music'),wafle=document.getElementById('wafle');
- const speech=document.getElementById('speech'),subtitle=document.getElementById('subtitle'),hint=document.getElementById('navhint');
- let index=0,opened=false,startX=0,startY=0,lock=false,awake=false,activityTimer=[];
- function show(){
-  pages.forEach((p,i)=>{p.classList.toggle('active',i===index);p.classList.toggle('past',i<index);p.classList.toggle('future',i>index);p.style.zIndex=i===index?20:pages.length-i});
-  book.animate([{transform:'rotateX(0) scale(1)'},{transform:'rotateX(2deg) scale(1.012)'},{transform:'rotateX(0) scale(1)'}],{duration:480,easing:'ease-out'});
-  hint.textContent=index===0?'Desliza hacia la izquierda para descubrir la historia ♡':index===pages.length-1?'Última página. Desliza a la derecha para volver ♡':'Desliza a la izquierda para continuar, a la derecha para volver ♡';
- }
- function say(t){speech.textContent=t;wafle.classList.add('talk');setTimeout(()=>wafle.classList.remove('talk'),2200)}
- async function openGift(){
-  if(opened)return;opened=true;scene.classList.add('opened');subtitle.textContent='Un libro que se abre como un pequeño mundo ♡';show();
-  try{await music.play()}catch(e){}
-  // Secuencia visible: entra, camina, se incorpora, juega, mira los pájaros y se duerme.
-  setTimeout(()=>{wafle.classList.remove('sleep');wafle.classList.add('awake','walk');say('¡Ya desperté!');},900);
-  setTimeout(()=>{wafle.classList.remove('walk');wafle.classList.add('play');say('¡A jugar!');},3300);
-  setTimeout(()=>{wafle.classList.remove('play');wafle.classList.add('look');say('Mira esos pajaritos…');},6000);
-  setTimeout(()=>{wafle.classList.remove('look','awake');wafle.classList.add('sleep');say('Me dio sueñito… ♡');},9000);
-  setInterval(()=>{if(!opened)return;wafle.classList.remove('sleep');wafle.classList.add('awake','walk');say('¡Otra vez despierto!');setTimeout(()=>{wafle.classList.remove('walk');wafle.classList.add('look')},2200);setTimeout(()=>{wafle.classList.remove('look','awake');wafle.classList.add('sleep')},5000)},14000);
- }
- function next(){if(!opened||lock)return;if(index<pages.length-1){index++;lock=true;show();setTimeout(()=>lock=false,850)}}
- function prev(){if(!opened||lock)return;if(index>0){index--;lock=true;show();setTimeout(()=>lock=false,850)}}
- gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
- book.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});
- book.addEventListener('touchend',e=>{if(!opened)return;let dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev()}},{passive:true});
- book.addEventListener('click',e=>{if(!opened)return;const r=book.getBoundingClientRect();e.clientX<r.left+r.width*.28?prev():next()});
- function pet(){if(!opened)return;awake=!awake;wafle.classList.toggle('awake',awake);wafle.classList.toggle('sleep',!awake);wafle.classList.remove('look','walk','play');say(awake?'¡Miauuu! ¡Más cariñitos!':'Ronroneo activado… zzz ♡');if(awake){wafle.classList.add('pounce');setTimeout(()=>wafle.classList.remove('pounce'),950)}}
- wafle.addEventListener('click',pet);wafle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pet()}});
- document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()});
+ const scene=document.getElementById('scene'),gift=document.getElementById('gift'),book=document.getElementById('book'),pages=[...document.querySelectorAll('.page')],music=document.getElementById('music'),wafle=document.getElementById('wafle'),speech=document.getElementById('speech'),subtitle=document.getElementById('subtitle'),prev=document.getElementById('prev'),next=document.getElementById('next'),dots=document.getElementById('dots'),hint=document.getElementById('navhint');
+ let index=0,opened=false,lock=false,startX=0,startY=0,cycle=null,petTimer=null;
+ pages.forEach((p,i)=>{p.style.setProperty('--n',i);p.style.zIndex=pages.length-i});
+ function updateUI(){prev.disabled=index===0;next.disabled=index===pages.length-1;dots.textContent=pages.map((_,i)=>i===index?'●':'○').join(' ');hint.textContent=index===pages.length-1?'Última página. Puedes volver a leerla ♡':'Toca «Siguiente» o desliza la hoja ♡'}
+ function turn(dir){if(!opened||lock)return;const target=index+dir;if(target<0||target>=pages.length)return;lock=true;const outgoing=pages[index],incoming=pages[target];if(dir>0){outgoing.classList.add('flipping');outgoing.style.zIndex=40;requestAnimationFrame(()=>outgoing.classList.add('flipped'));setTimeout(()=>{outgoing.classList.remove('flipping');outgoing.style.zIndex=1;index=target;updateUI();lock=false},1080)}else{incoming.classList.add('flipping');incoming.style.zIndex=40;incoming.classList.remove('flipped');setTimeout(()=>{incoming.classList.remove('flipping');incoming.style.zIndex=pages.length-target;index=target;updateUI();lock=false},1080)}}
+ function say(t){speech.textContent=t;wafle.classList.add('talk');clearTimeout(say.timer);say.timer=setTimeout(()=>wafle.classList.remove('talk'),2300)}
+ function walk(){wafle.classList.remove('sleeping','looking','paused','walking');void wafle.offsetWidth;wafle.classList.add('walking');say('¡Voy a explorar!');}
+ function sleep(){wafle.classList.remove('walking','looking');wafle.classList.add('sleeping','paused');say('Me dio sueñito… zzz ♡');}
+ function startCatLife(){walk();setTimeout(()=>{wafle.classList.remove('walking');wafle.classList.add('looking');say('¡Mira los pajaritos!')},7400);setTimeout(sleep,11200);cycle=setInterval(()=>{walk();setTimeout(()=>{wafle.classList.remove('walking');wafle.classList.add('looking');say('¡Qué bonito cielo!')},7400);setTimeout(sleep,10800)},21000)}
+ async function openGift(){if(opened)return;opened=true;scene.classList.add('opened');subtitle.textContent='Un pequeño mundo hecho para ti ♡';updateUI();try{await music.play()}catch(e){}setTimeout(startCatLife,900)}
+ gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});prev.addEventListener('click',()=>turn(-1));next.addEventListener('click',()=>turn(1));
+ book.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});book.addEventListener('touchend',e=>{if(!opened)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)turn(dx<0?1:-1)},{passive:true});
+ function pet(){if(!opened)return;clearTimeout(petTimer);wafle.classList.remove('sleeping','paused','walking');wafle.classList.add('looking','talk');say('¡Ronroneo para ti! ♡');petTimer=setTimeout(()=>{wafle.classList.remove('looking');sleep()},5000)}wafle.addEventListener('click',pet);wafle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pet()}});document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
 })();
-</script>
-</body></html>
+</script></body></html>
